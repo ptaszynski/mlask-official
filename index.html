@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  ML-Ask - affect analysis system (refers to all versions and libraries of the system).
+  Demo page of the JavaScript version. GitHub Pages shows it at https://ptaszynski.github.io/mlask-official/
+  Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki
+  BSD 3-Clause License (see the file LICENSE). Every copy must keep this notice.
+  https://github.com/ptaszynski/mlask-official
+
+  Every text stands here in English (class en) and in Japanese (class ja). js/demo/page.css shows one of them, and
+  js/demo/texts.js has the words for the button and the result. js/tools/test_page.js tests the page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The page can contact only its own address, so the typed text stays in the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML-Ask Official</title>
+<meta name="description" content="Try ML-Ask, a program that finds expressions of emotion in Japanese sentences, in your browser.">
+<meta name="author" content="Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="ML-Ask Official">
+<meta property="og:description" content="Try ML-Ask, a program that finds expressions of emotion in Japanese sentences, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ptaszynski.github.io/mlask-official/">
+<link rel="canonical" href="https://ptaszynski.github.io/mlask-official/">
+<link rel="icon" href="js/demo/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="js/demo/page.css">
+<script src="js/demo/language.js"></script>
+<script type="module" src="js/demo/page.js"></script>
+</head>
+<body>
+
+<header>
+  <h1><img src="js/demo/icon.svg" alt="" width="40" height="40"><span class="en" lang="en">ML-Ask Official</span><span class="ja" lang="ja">ML-Ask 公式</span></h1>
+  <p class="languages"><a class="en" href="?lang=ja" hreflang="ja" lang="ja">日本語</a><a class="ja" href="?lang=en" hreflang="en" lang="en">English</a></p>
+</header>
+
+<main>
+<p class="lead en" lang="en">ML-Ask finds expressions of emotion in Japanese sentences and assigns them to ten emotions. Choose an example, or write your own sentence in Japanese.</p>
+<p class="lead ja" lang="ja">ML-Askは、日本語の文から感情を表すことばを見つけ、10種類の感情に分類するプログラムです。例文を選ぶか、自分で文を入力して、試してみてください。</p>
+
+<dl class="facts en" lang="en">
+  <dt>Authors</dt>
+  <dd><a href="https://ptaszynski.github.io/">Michal Ptaszynski</a> <span lang="ja">(プタシンスキ・ミハウ)</span>, Pawel Dybala <span lang="ja">(ディバワ・パヴェウ)</span>, Rafal Rzepka <span lang="ja">(ジェプカ・ラファウ)</span>, Kenji Araki <span lang="ja">(荒木健治)</span></dd>
+  <dt>Links</dt>
+  <dd><a href="https://mlask-official.streamlit.app/">Streamlit version</a> <a href="https://github.com/ptaszynski/mlask-official">GitHub</a> <a href="https://pypi.org/project/mlask-official/">PyPI</a></dd>
+</dl>
+<dl class="facts ja" lang="ja">
+  <dt>作者</dt>
+  <dd><a href="https://ptaszynski.github.io/">プタシンスキ・ミハウ</a> <span lang="en">(Michal Ptaszynski)</span>、ディバワ・パヴェウ <span lang="en">(Pawel Dybala)</span>、ジェプカ・ラファウ <span lang="en">(Rafal Rzepka)</span>、荒木健治</dd>
+  <dt>リンク</dt>
+  <dd><a href="https://mlask-official.streamlit.app/">Streamlit版</a> <a href="https://github.com/ptaszynski/mlask-official">GitHub</a> <a href="https://pypi.org/project/mlask-official/">PyPI</a></dd>
+</dl>
+
+<noscript><p class="note">This demo needs JavaScript. <span lang="ja">このデモを使うには、JavaScriptが必要です。</span></p></noscript>
+
+<div class="demo" hidden>
+  <form class="card">
+    <label for="text"><span class="en" lang="en">Japanese sentence</span><span class="ja" lang="ja">日本語の文</span></label>
+    <textarea id="text" name="text" rows="3" maxlength="1000" required lang="ja">雪まつり、とても楽しかったね！</textarea>
+    <h2 id="examples"><span class="en" lang="en">Examples</span><span class="ja" lang="ja">例文</span></h2>
+    <ul class="examples" aria-labelledby="examples">
+      <li><button type="button" value="雪まつり、とても楽しかったね！"><span lang="ja">雪まつり、とても楽しかったね！</span> <span class="translation en" lang="en">The Snow Festival was so much fun!</span></button></li>
+      <li><button type="button" value="起きたら雪が積もっていてびっくりした！"><span lang="ja">起きたら雪が積もっていてびっくりした！</span> <span class="translation en" lang="en">I woke up to a pile of snow. What a surprise!</span></button></li>
+      <li><button type="button" value="明日の発表が心配で眠れない…"><span lang="ja">明日の発表が心配で眠れない…</span> <span class="translation en" lang="en">I am so worried about my talk tomorrow that I cannot sleep…</span></button></li>
+      <li><button type="button" value="冬の寒さは嫌いではない！"><span lang="ja">冬の寒さは嫌いではない！</span> <span class="translation en" lang="en">I do not dislike the cold of winter!</span></button></li>
+      <li><button type="button" value="北見市は北海道の東部にある。"><span lang="ja">北見市は北海道の東部にある。</span> <span class="translation en" lang="en">The city of Kitami is in the east of Hokkaido.</span></button></li>
+    </ul>
+    <button class="button" type="submit"></button>
+    <p class="secondary en" lang="en">Your browser analyzes the text. The text is not sent to any server.</p>
+    <p class="secondary ja" lang="ja">入力した文は、このブラウザの中だけで解析されます。サーバーには送信されません。</p>
+  </form>
+
+  <section class="card result" aria-labelledby="result">
+    <h2 id="result"><span class="en" lang="en">Result</span><span class="ja" lang="ja">解析の結果</span></h2>
+    <p role="status"></p>
+    <progress hidden></progress>
+    <div class="answer"></div>
+    <h3><span class="en" lang="en">The ten emotions</span><span class="ja" lang="ja">10種類の感情</span></h3>
+    <ul class="emotions"></ul>
+  </section>
+</div>
+
+<section class="text en" lang="en">
+  <h2>How to read the result</h2>
+  <p>ML-Ask divides the sentence into words and compares them with a dictionary of emotive expressions. When a negation follows an expression, the program changes the emotion to its opposite. For example, <span lang="ja">嫌いではない</span> ("I do not dislike it") counts as joy and affection.</p>
+  <ul>
+    <li>Main emotion: the emotion with the longest expression in the sentence</li>
+    <li>Valence: whether the emotions are positive or negative</li>
+    <li>Activation: whether the emotions are lively (active) or calm (passive)</li>
+    <li>Intensifiers: exclamation marks, interjections, emoticons, and other signs of an emotive sentence</li>
+  </ul>
+  <p>ML-Ask looks only for expressions from its dictionary. The program does not recognize irony or expressions that are missing from the dictionary.</p>
+</section>
+<section class="text ja" lang="ja">
+  <h2>結果の見方</h2>
+  <p>ML-Askは、文を単語に分け、感情表現の辞書と照らし合わせます。見つかった表現のあとに否定が続くと、反対の感情に変えます。たとえば「嫌いではない」は、「喜び」と「好き」になります。</p>
+  <ul>
+    <li>代表感情：いちばん長い表現が見つかった感情</li>
+    <li>感情極性：文の感情がポジティブか、ネガティブか</li>
+    <li>活性度：感情が活発か（活性）、静かか（非活性）</li>
+    <li>感情強調語：感嘆符、感動詞、顔文字など、文が感情的であることを示す表現</li>
+  </ul>
+  <p>ML-Askは、辞書にあることばだけを探します。皮肉や、辞書にない表現は見つけられません。</p>
+</section>
+
+<section class="text">
+  <h2><span class="en" lang="en">Papers</span><span class="ja" lang="ja">論文</span></h2>
+  <p class="en" lang="en">If you use the program in your research, please cite the following work.</p>
+  <p class="ja" lang="ja">研究で使うときは、次の論文を引用してください。</p>
+  <p lang="en">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui. ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese. Journal of Open Research Software, Vol. 5, No. 1, Article 16, 2017. <a href="https://doi.org/10.5334/jors.149">https://doi.org/10.5334/jors.149</a></p>
+  <p lang="en">Lu Wang, Sho Isomura, Michal Ptaszynski, Pawel Dybala, Yuki Urabe, Rafal Rzepka, Fumito Masui. The Limits of Words: Expanding a Word-Based Emotion Analysis System with Multiple Emotion Dictionaries and the Automatic Extraction of Emotive Expressions. Applied Sciences, Vol. 14, No. 11, Article 4439, 2024. <a href="https://doi.org/10.3390/app14114439">https://doi.org/10.3390/app14114439</a></p>
+</section>
+
+<section class="text">
+  <h2><span class="en" lang="en">Software and licenses</span><span class="ja" lang="ja">使用しているソフトウェアとライセンス</span></h2>
+  <ul class="parts">
+    <li>
+      <a href="https://pypi.org/project/mlask-official/0.5.0/">ML-Ask 0.5.0</a>
+      <span class="en" lang="en">Dictionary of emotive expressions and rules of the analysis</span><span class="ja" lang="ja">感情表現の辞書と解析の規則</span>
+      <a href="https://github.com/ptaszynski/mlask-official/blob/main/LICENSE">BSD 3-Clause</a>
+    </li>
+    <li>
+      <a href="https://taku910.github.io/mecab/">MeCab 0.996</a>
+      <span class="en" lang="en">Method of dividing a sentence into words</span><span class="ja" lang="ja">文を単語に分ける方法</span>
+      <a href="js/data/LICENSE-mecab.txt">BSD 3-Clause</a>
+    </li>
+    <li>
+      <a href="https://pypi.org/project/ipadic/">mecab-ipadic 2.7.0-20070801</a>
+      <span class="en" lang="en">Dictionary of words (IPA dictionary)</span><span class="ja" lang="ja">単語の辞書（IPA辞書）</span>
+      <a href="js/data/LICENSE-ipadic.txt"><span class="en" lang="en">License of its own (Nara Institute of Science and Technology, ICOT)</span><span class="ja" lang="ja">独自のライセンス（奈良先端科学技術大学院大学、ICOT）</span></a>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p lang="en">Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki. <a href="https://github.com/ptaszynski/mlask-official/blob/main/LICENSE">BSD 3-Clause License</a></p>
+</footer>
+
+</body>
+</html>

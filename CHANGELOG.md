@@ -5,6 +5,22 @@ Versions live in self-contained folders: `mlask-official_0.X/`.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+#### JavaScript version
+- **ML-Ask in JavaScript.** The new folder ``js/`` contains the official
+  JavaScript version of the analyzer, for web browsers and Node.js.  It works
+  without Python and MeCab.  On all 10,725 texts of the comparison
+  (``js/tools/compare.py``), the results are equal to the results of the Python
+  package 0.5.0 with its default settings.
+- **Demo page** at <https://ptaszynski.github.io/mlask-official/>, in English and
+  Japanese.  The analysis runs in the browser of the visitor, so the typed text
+  is not sent to a server.
+
+---
+
 ## [0.5.0] — 2026-05-17
 
 A large milestone release that productises most of the IMPROVEMENTS.md roadmap.

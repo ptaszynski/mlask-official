@@ -6,6 +6,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/mlask-official.svg)](https://pypi.org/project/mlask-official/)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
 [![Streamlit demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mlask-official.streamlit.app/)
+[![JavaScript demo](https://img.shields.io/badge/JavaScript-demo-a4133c.svg)](https://ptaszynski.github.io/mlask-official/)
 
 High-performance Japanese emotion analysis.  Originally developed by
 Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki at Hokkaido
@@ -15,7 +16,8 @@ new dictionaries in Wang et al. (2024, *Applied Sciences*).  This package is
 the official Python implementation maintained by the original author.
 
 - 📦 **PyPI:** <https://pypi.org/project/mlask-official/>
-- 🧪 **Hosted demo:** <https://mlask-official.streamlit.app/>
+- 🧪 **Demo in your browser (JavaScript):** <https://ptaszynski.github.io/mlask-official/>
+- 🧪 **Hosted demo (Streamlit):** <https://mlask-official.streamlit.app/>
 - 🐙 **Source + issues:** <https://github.com/ptaszynski/mlask-official>
 - 📝 **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - 🗺️ **Roadmap:** [IMPROVEMENTS.md](IMPROVEMENTS.md)
@@ -431,6 +433,28 @@ All commands accept `--backend mecab|fugashi` and
 
 ---
 
+## JavaScript version
+
+The folder [`js/`](js/README.md) contains the official JavaScript version of
+ML-Ask.  It runs in a web browser and in Node.js, without Python and MeCab.  The
+results are equal to the results of the Python package with its default settings.
+You can try the program here:
+
+> **<https://ptaszynski.github.io/mlask-official/>**
+
+```html
+<script type="module">
+  import { MLAskOfficial } from 'https://ptaszynski.github.io/mlask-official/js/mlask.js';
+
+  const mlask = await MLAskOfficial.load();
+  console.log(mlask.analyze('彼のことは嫌いではない！').valence);   // POSITIVE
+</script>
+```
+
+See [js/README.md](js/README.md) for the details.
+
+---
+
 ## Performance
 
 On Apple Silicon (Python 3.14, mecab-python3 + IPADIC):
@@ -511,4 +535,6 @@ please include:
 
 ## License
 
-[BSD 3-Clause](LICENSE) — the same licence as the original ML-Ask system.
+[BSD 3-Clause](LICENSE) — the same licence as the original ML-Ask system.  It
+covers the Python package and the JavaScript version.  Copies and modified
+versions must keep the copyright notice with the names of the authors.
