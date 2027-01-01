@@ -111,7 +111,7 @@ with a particle-stripped content-form pass and a Contextual Valence Shifter
 | yasu       | relief       | 安らぎ    | POS        | PAS            | green-yellow|
 | takaburi   | excitement   | 昂り      | POS or NEG | ACT            | orange      |
 | odoroki    | surprise     | 驚き      | POS or NEG | ACT            | teal-cyan   |
-| haji       | shame        | 恥        | POS or NEG | ACT (slightly) | rose-purple |
+| haji       | shame        | 恥        | POS or NEG | ACT            | rose-purple |
 | aware      | sadness      | 哀しみ    | NEG        | PAS            | royal blue  |
 | iya        | disgust      | 嫌悪      | NEG        | ACT or PAS     | dark orchid |
 | kowa       | fear         | 恐れ      | NEG        | ACT            | green       |

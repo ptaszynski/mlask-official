@@ -53,7 +53,7 @@ other results of the Python package are the same as in version 0.5.0 of May 2026
   from 2017.
 - The table of the emotion classes in ``README.md`` follows Figure 3 of the paper
   from 2017: joy, affection and disgust can be active or passive, and shame is
-  slightly active.
+  active.
 
 ---
 
