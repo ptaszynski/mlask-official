@@ -4,6 +4,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/mlask-official.svg)](https://pypi.org/project/mlask-official/)
 [![Python versions](https://img.shields.io/pypi/pyversions/mlask-official.svg)](https://pypi.org/project/mlask-official/)
+[![npm version](https://img.shields.io/npm/v/mlask-official.svg)](https://www.npmjs.com/package/mlask-official)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
 [![Streamlit demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mlask-official.streamlit.app/)
 [![JavaScript demo](https://img.shields.io/badge/JavaScript-demo-a4133c.svg)](https://ptaszynski.github.io/mlask-official/)
@@ -16,6 +17,7 @@ new dictionaries in Wang et al. (2024, *Applied Sciences*).  This package is
 the official Python implementation maintained by the original author.
 
 - 📦 **PyPI:** <https://pypi.org/project/mlask-official/>
+- 📦 **npm (JavaScript):** <https://www.npmjs.com/package/mlask-official>
 - 🧪 **Demo in your browser (JavaScript):** <https://ptaszynski.github.io/mlask-official/>
 - 🧪 **Hosted demo (Streamlit):** <https://mlask-official.streamlit.app/>
 - 🐙 **Source + issues:** <https://github.com/ptaszynski/mlask-official>
@@ -69,8 +71,8 @@ with a particle-stripped content-form pass and a Contextual Valence Shifter
   borrowings) per class.
 - **Russell's 2D circumplex model** of affect — every emotion class is placed
   on a (valence, arousal) plane; aggregate sentence orientation is reported
-  as `valence` (POSITIVE / NEGATIVE / NEUTRAL, optionally `mostly_*`) and
-  `activation` (ACTIVE / PASSIVE / NEUTRAL).
+  as `valence` (POSITIVE / NEGATIVE / POS_or_NEG / NEUTRAL) and `activation`
+  (ACTIVE / PASSIVE / ACT_or_PAS / NEUTRAL), optionally `mostly_*`.
 - **Plutchik-wheel colour palette** — all 10 emotion classes are colour-coded
   by the hue angles of Plutchik's published wheel for a familiar,
   paper-ready palette.
@@ -87,7 +89,7 @@ with a particle-stripped content-form pass and a Contextual Valence Shifter
 - **Three-state emotive distinction** — `analyze()` returns `emotive: bool`
   even when no specific emotion word is detected, so callers can distinguish
   emotive-but-unclassifiable sentences (interjections / kaomoji only) from
-  fully non-emotive ones.
+  fully non-emotive ones, whose valence and activation are `NEUTRAL`.
 - **Streaming + multiprocessing APIs** — `analyze_stream()` for
   memory-light corpus processing; auto-parallel batches at ≥ 50,000 sentences.
 - **JA/EN Streamlit web app** with publication-quality charts (radar +
@@ -102,18 +104,33 @@ with a particle-stripped content-form pass and a Contextual Valence Shifter
 
 ## Emotion classes
 
-| Name       | English gloss | Japanese | Valence | Arousal | Plutchik hue |
-|------------|--------------|----------|---------|---------|-------------|
-| yorokobi   | joy          | 喜び      | POS     | ACT     | yellow      |
-| suki       | affection    | 好き      | POS     | —       | yellow-green|
-| yasu       | relief       | 安らぎ    | POS     | PAS     | green-yellow|
-| takaburi   | excitement   | 昂り      | NorP    | ACT     | orange      |
-| odoroki    | surprise     | 驚き      | NorP    | ACT     | teal-cyan   |
-| haji       | shame        | 恥        | NorP    | —       | rose-purple |
-| aware      | sadness      | 哀しみ    | NEG     | PAS     | royal blue  |
-| iya        | disgust      | 嫌悪      | NEG     | —       | dark orchid |
-| kowa       | fear         | 恐れ      | NEG     | ACT     | green       |
-| ikari      | anger        | 怒り      | NEG     | ACT     | crimson     |
+| Name       | English gloss | Japanese | Valence    | Arousal        | Plutchik hue |
+|------------|--------------|----------|------------|----------------|-------------|
+| yorokobi   | joy          | 喜び      | POS        | ACT or PAS     | yellow      |
+| suki       | affection    | 好き      | POS        | ACT or PAS     | yellow-green|
+| yasu       | relief       | 安らぎ    | POS        | PAS            | green-yellow|
+| takaburi   | excitement   | 昂り      | POS or NEG | ACT            | orange      |
+| odoroki    | surprise     | 驚き      | POS or NEG | ACT            | teal-cyan   |
+| haji       | shame        | 恥        | POS or NEG | ACT (slightly) | rose-purple |
+| aware      | sadness      | 哀しみ    | NEG        | PAS            | royal blue  |
+| iya        | disgust      | 嫌悪      | NEG        | ACT or PAS     | dark orchid |
+| kowa       | fear         | 恐れ      | NEG        | ACT            | green       |
+| ikari      | anger        | 怒り      | NEG        | ACT            | crimson     |
+
+POS and NEG mean positive and negative.  ACT and PAS mean active and passive.
+Figure 3 in Ptaszynski et al. (2017) shows the classes on Russell's model of affect.
+
+The program returns the two dimensions of a text as `valence` and `activation`.
+If a text contains only excitement, surprise or shame, its `valence` is
+`POS_or_NEG`.  For a text with only joy, affection or disgust, the `activation` is
+`ACT_or_PAS`.  The program also returns these values for a tie, for example
+`ACT_or_PAS` for one active and one passive class.
+
+Both values are `NEUTRAL` only if the program finds no emotive expression and no
+emoteme (for example an interjection, an exclamation mark or an emoticon) in a
+text.  If the program finds an emoteme but no emotive expression, the text is
+emotive, but its emotion could not be detected.  In this case, the result does not
+contain `valence` and `activation`.
 
 ### Representative emotion
 
@@ -249,7 +266,7 @@ echo "彼のことは嫌いではない！" | mlask analyze --format pipe
 The pipe-format output should look like:
 
 ```
-彼のことは嫌いではない！|emotions:(2)|YOR:嫌い*CVS 嫌いな*CVS|SUK:嫌い*CVS 嫌いな*CVS||2D|POSITIVE|NEUTRAL
+彼のことは嫌いではない！|emotions:(2)|YOR:嫌い*CVS 嫌いな*CVS|SUK:嫌い*CVS 嫌いな*CVS||2D|POSITIVE|ACT_or_PAS
 ```
 
 #### Streamlit app
@@ -358,12 +375,15 @@ print(r["valence"])       # 'POSITIVE'  ← 嫌い → CVS flip → yorokobi/suk
 r = a.analyze("あーもう！！")
 print(r["emotion"])       # None
 print(r["emotive"])       # True  ← emotemes detected
-print(r["intensifier"])   # {'emotemes': ['！','！'], 'interjections': ['あー','もう']}
+print(r["intensifier"])   # {'emotemes': ['！', '！'], 'interjections': ['あー']}
+print(r.get("valence"))   # None  ← the emotion could not be detected
 
 # Non-emotive
 r = a.analyze("今日は晴れです。")
 print(r["emotion"])       # None
 print(r["emotive"])       # False
+print(r["valence"])       # 'NEUTRAL'
+print(r["activation"])    # 'NEUTRAL'
 ```
 
 ### Streaming + parallel APIs
@@ -441,6 +461,21 @@ results are equal to the results of the Python package with its default settings
 You can try the program here:
 
 > **<https://ptaszynski.github.io/mlask-official/>**
+
+For Node.js and for web projects with a build tool, install the package from npm:
+
+```bash
+npm install mlask-official
+```
+
+```js
+import { MLAskOfficial } from 'mlask-official';
+
+const mlask = await MLAskOfficial.load();
+console.log(mlask.analyze('彼のことは嫌いではない！').valence);   // POSITIVE
+```
+
+A web page without a build tool can load the program from the address of the demo:
 
 ```html
 <script type="module">

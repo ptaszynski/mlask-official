@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use ML-Ask Official in your research, please cite the two papers below."
 title: "ML-Ask Official: high-performance Japanese emotion analysis"
 type: software
-version: "0.5.0"
+version: "0.5.1"
 date-released: "2027-01-01"
 authors:
   - family-names: Ptaszynski
