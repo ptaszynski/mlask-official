@@ -1,6 +1,6 @@
 {
   "name": "mlask-official",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "ML-Ask Official in JavaScript: emotion analysis of Japanese text in the browser and in Node.js",
   "type": "module",
   "main": "./mlask.js",

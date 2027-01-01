@@ -74,10 +74,8 @@ function table({ result: { emotion, representative, valence, activation, intensi
   // 嫌い*CVS is an expression with a negation after it. 泣いても≈ is a similar entry of the dictionary.
   const word = (label) => label.replace('*CVS', labels.negated).replace('≈', labels.similar);
   const rows = Object.entries(emotion || {}).map(([name, words]) => [named(name, labels), words.map(word).join(labels.comma)]);
-  if (emotion) {
-    rows.push([labels.representative, named(representative[0], labels)]);
-    rows.push([labels.valence, labels.values[valence]], [labels.activation, labels.values[activation]]);
-  }
+  if (representative) rows.push([labels.representative, named(representative[0], labels)]);
+  if (valence) rows.push([labels.valence, labels.values[valence]], [labels.activation, labels.values[activation]]);
   rows.push([labels.intensifiers, Object.values(intensifier).flat().join(labels.comma) || labels.no_intensifiers]);
   return element('table', {}, element('tbody', {}, ...rows.map(([name, value]) =>
     element('tr', {}, element('th', { scope: 'row' }, name), element('td', {}, value)))));

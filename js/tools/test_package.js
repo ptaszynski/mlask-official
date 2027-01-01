@@ -1,6 +1,6 @@
 /*!
  * ML-Ask - affect analysis system (refers to all versions and libraries of the system).
- * JavaScript version 0.5.0: the test of the npm package.
+ * JavaScript version 0.5.1: the test of the npm package.
  * Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki
  * BSD 3-Clause License (see the file LICENSE). Every copy must keep this notice.
  * https://github.com/ptaszynski/mlask-official
@@ -12,7 +12,8 @@
 //   npm install --no-save playwright && npx playwright install chromium
 //   node js/tools/test_package.js [PACKAGE]
 //
-// PACKAGE is a file made with npm pack. Without it, the script packs the folder js.
+// PACKAGE is a file made with npm pack, or a version on npm, for example mlask-official@0.5.1. Without it, the script
+// packs the folder js.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -46,12 +47,14 @@ const FILES = {
   'types.mts': `import { MLAskOfficial, type Emotion, type Mark, type Result } from 'mlask-official';
 const mlask: MLAskOfficial = await MLAskOfficial.load({ data: new URL('https://example.com/data/'), report: (bytes: number) => bytes });
 const result: Result = mlask.analyze('嬉しい');
-// @ts-expect-error A text without an emotion has no valence.
+// @ts-expect-error An emotive text without a known emotion has no valence.
 const wrong: string = result.valence;
 if (result.emotion) {
-  const valence: 'POSITIVE' | 'mostly_POSITIVE' | 'NEUTRAL' | 'mostly_NEGATIVE' | 'NEGATIVE' = result.valence;
+  const valence: 'POSITIVE' | 'mostly_POSITIVE' | 'POS_or_NEG' | 'mostly_NEGATIVE' | 'NEGATIVE' = result.valence;
   const [name, words]: [Emotion, string[]] = result.representative;
   const joy: string[] | undefined = result.emotion.yorokobi;
+} else if (!result.emotive) {
+  const neutral: 'NEUTRAL' = result.valence;
 }
 const marks: Mark[] = mlask.locate('嬉しい！').marks;
 const emotions: Emotion[] = marks.flatMap((mark) => mark.emotion ? [mark.emotion] : []);

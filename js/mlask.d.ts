@@ -1,6 +1,6 @@
 /*!
  * ML-Ask - affect analysis system (refers to all versions and libraries of the system).
- * JavaScript version 0.5.0: the types for TypeScript.
+ * JavaScript version 0.5.1: the types for TypeScript.
  * Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki
  * BSD 3-Clause License (see the file LICENSE). Every copy must keep this notice.
  * https://github.com/ptaszynski/mlask-official
@@ -13,8 +13,10 @@ export type Emotion =
 /** The types of intensifiers. `emotikony` are emoticons. */
 export type Intensifier = 'emotemes' | 'interjections' | 'emotikony';
 
-export type Valence = 'POSITIVE' | 'mostly_POSITIVE' | 'NEUTRAL' | 'mostly_NEGATIVE' | 'NEGATIVE';
-export type Activation = 'ACTIVE' | 'mostly_ACTIVE' | 'NEUTRAL' | 'mostly_PASSIVE' | 'PASSIVE';
+/** `POS_or_NEG` means positive or negative. */
+export type Valence = 'POSITIVE' | 'mostly_POSITIVE' | 'POS_or_NEG' | 'mostly_NEGATIVE' | 'NEGATIVE';
+/** `ACT_or_PAS` means active or passive. */
+export type Activation = 'ACTIVE' | 'mostly_ACTIVE' | 'ACT_or_PAS' | 'mostly_PASSIVE' | 'PASSIVE';
 
 interface Signs {
   /** The text after normalization */
@@ -39,15 +41,25 @@ export interface EmotionResult extends Signs {
   representative: [Emotion, string[]];
 }
 
-/** The result for a text without emotive expressions */
+/** The result for an emotive text in which no emotion could be detected: it has an intensifier, but no emotive expression */
 export interface NoEmotionResult extends Signs {
+  emotive: true;
   emotion: null;
   valence?: undefined;
   activation?: undefined;
   representative?: undefined;
 }
 
-export type Result = EmotionResult | NoEmotionResult;
+/** The result for a neutral text: it has no emotive expression and no intensifier */
+export interface NeutralResult extends Signs {
+  emotive: false;
+  emotion: null;
+  valence: 'NEUTRAL';
+  activation: 'NEUTRAL';
+  representative?: undefined;
+}
+
+export type Result = EmotionResult | NoEmotionResult | NeutralResult;
 
 /** The place of an emotive expression or of an intensifier in the typed text */
 export type Mark =

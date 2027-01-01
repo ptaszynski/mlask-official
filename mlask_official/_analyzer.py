@@ -31,7 +31,7 @@ from typing import Iterable, Iterator, Optional, Union
 
 import ahocorasick
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 EMOTIONS = (
     "aware", "haji", "ikari", "iya", "kowa",
@@ -684,6 +684,12 @@ class MLAskOfficial:
 
         Returns a dict with keys ``text, emotion, valence, activation,
         emoticon, intension, intensifier, representative, emotive``.
+
+        If no emotive expression is found, ``emotion`` is ``None`` and there is
+        no ``representative``.  If no emoteme is found either, ``valence`` and
+        ``activation`` are ``NEUTRAL``.  If an emoteme is found, the text is
+        emotive, but its emotion could not be detected, so there is no
+        ``valence`` and no ``activation``.
         """
         text = self._normalize(text)
         lemmas = self._lexical_analysis(text)
@@ -709,7 +715,9 @@ class MLAskOfficial:
                 "activation": self._estimate_activation(emotions),
                 "representative": self._get_representative(emotions),
             }
-        return {**base, "emotion": None}
+        if emotive:
+            return {**base, "emotion": None}
+        return {**base, "emotion": None, "valence": "NEUTRAL", "activation": "NEUTRAL"}
 
     def analyze_batch(
         self,
@@ -1025,7 +1033,7 @@ class MLAskOfficial:
         pos = sum(1 for e in emotions if VALENCE.get(e) == "P")
         neg = sum(1 for e in emotions if VALENCE.get(e) == "N")
         if pos == neg:
-            return "NEUTRAL"
+            return "POS_or_NEG"  # positive or negative, as in the Perl version
         prefix = "mostly_" if pos > 0 and neg > 0 else ""
         return prefix + ("POSITIVE" if pos > neg else "NEGATIVE")
 
@@ -1033,7 +1041,7 @@ class MLAskOfficial:
         active = sum(1 for e in emotions if ACTIVATION.get(e) == "A")
         passive = sum(1 for e in emotions if ACTIVATION.get(e) == "P")
         if active == passive:
-            return "NEUTRAL"
+            return "ACT_or_PAS"  # active or passive, as in the Perl version
         prefix = "mostly_" if active > 0 and passive > 0 else ""
         return prefix + ("ACTIVE" if active > passive else "PASSIVE")
 

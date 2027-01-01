@@ -1,6 +1,6 @@
 /*!
  * ML-Ask - affect analysis system (refers to all versions and libraries of the system).
- * JavaScript version 0.5.0: the tokenizer.
+ * JavaScript version 0.5.1: the tokenizer.
  * Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki
  * BSD 3-Clause License (see the file LICENSE). Every copy must keep this notice.
  * https://github.com/ptaszynski/mlask-official

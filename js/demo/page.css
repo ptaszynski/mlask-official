@@ -61,7 +61,7 @@ body { margin: 0; border-top: 6px solid var(--accent); background: var(--backgro
 header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
 h1, h2, h3, p, ul, dl { margin: 0; }
 h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
-:is(h2, .lead):lang(ja), h2 :lang(ja) { word-break: auto-phrase; }
+:is(h2, .lead, td):lang(ja), h2 :lang(ja) { word-break: auto-phrase; }
 h1 { display: flex; align-items: center; gap: .6rem; font-size: clamp(1.625rem, 1.2rem + 2vw, 2.25rem); }
 h2 { font-size: 1.375rem; }
 h3 { font-size: 1.0625rem; }

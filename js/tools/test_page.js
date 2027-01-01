@@ -1,6 +1,6 @@
 /*!
  * ML-Ask - affect analysis system (refers to all versions and libraries of the system).
- * JavaScript version 0.5.0: the test of the demo page.
+ * JavaScript version 0.5.1: the test of the demo page.
  * Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki
  * BSD 3-Clause License (see the file LICENSE). Every copy must keep this notice.
  * https://github.com/ptaszynski/mlask-official
@@ -32,6 +32,13 @@ const EXAMPLES = { ja: ['喜び', '驚き', '恐れ', '喜び 好き', ''], en: 
 const TEXTS = [
   'わーい！！やったー(^o^)／ 試合に勝って、とても嬉しいけど、疲れて悲しくなったよ…。', '楽しくなかった。でも、嫌いじゃない！', '😊嬉しい😊😊 𠮷野家で(´；ω；｀)泣いた',
   '（ﾟДﾟ;）えっ！？びっくりした〜〜〜〜', '  好き  \n\n大好き！！！！！！', '<b>嬉しい</b> & "悲しい" (T_T) {emotions}', 'ヽ(`Д´)ﾉ(｡･ω･｡)＼(^o^)／', 'a', '。',
+];
+
+// The valence and the activation of three texts, in English and in Japanese
+const VALUES = [
+  ['a text with joy and disgust', '嬉しいけど、嫌だ', ['Positive or negative', 'Active or passive'], ['ポジティブまたはネガティブ', '活性または非活性']],
+  ['an emotive text without a known emotion', 'えっ！？', [], []],
+  ['a neutral text', '今日は月曜日です。', ['Neutral', 'Neutral'], ['中立', '中立']],
 ];
 
 let failures = 0;
@@ -136,6 +143,15 @@ async function languages() {
   await tab.locator('.languages a:visible').click();
   expect('languages: the same result in English', [await status.textContent(), await tab.locator('textarea').inputValue(), new URL(tab.url()).search],
     ['Emotions found: joy', '嬉しい！', '?lang=en']);
+  const values = () => tab.locator('.answer tr').evaluateAll((rows) => rows.map((row) => Array.from(row.children, (cell) => cell.textContent))
+    .filter(([name]) => ['Valence', 'Activation', '感情極性', '活性度'].includes(name)).map(([, value]) => value));
+  for (const [kind, text, ...wanted] of VALUES) {
+    await tab.locator('textarea').fill(text);
+    await press(button);
+    const found = [];
+    for (let i = 0; i < 2; i++) { found.push(await values()); await tab.locator('.languages a:visible').click(); }
+    expect(`languages: the valence and the activation of ${kind}`, found, wanted);
+  }
   expect('languages: the change loads no file again', files.length, FILES.length);
   await context.close();
 }

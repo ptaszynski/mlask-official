@@ -5,10 +5,27 @@ Versions live in self-contained folders: `mlask-official_0.X/`.
 
 ---
 
-## [0.5.0, JavaScript version] — 2027-01-01
+## [0.5.1] — 2027-01-01
 
-This is the first release on GitHub.  The Python package is the same as in
-version 0.5.0 of May 2026, while the JavaScript version is new.
+This is the first release on GitHub.  The JavaScript version is new, and some
+values of ``valence`` and ``activation`` are different in both versions.  All
+other results of the Python package are the same as in version 0.5.0 of May 2026.
+
+### Breaking changes
+- **``POS_or_NEG`` and ``ACT_or_PAS`` in place of ``NEUTRAL``**, in the Python and
+  in the JavaScript version.  ``valence`` is ``POS_or_NEG`` (positive or negative)
+  if a text contains as many positive as negative emotions, or only emotions that
+  can be both (excitement, surprise and shame).  ``activation`` is ``ACT_or_PAS``
+  (active or passive) if a text contains as many active as passive emotions, or
+  only emotions that can be both (joy, affection and disgust).  The Perl version
+  4.3 uses the same names.  Version 0.5.0 returned ``NEUTRAL`` in these cases, so
+  programs that check for ``NEUTRAL`` need the new names.
+- **``NEUTRAL`` only for texts without a sign of emotion.**  If the analyzer finds
+  no emotive expression and no emoteme, ``valence`` and ``activation`` are
+  ``NEUTRAL``.  Version 0.5.0 returned no value for such a text.  If the analyzer
+  finds an emoteme but no emotive expression, the text is emotive, but its emotion
+  could not be detected.  Such a text has no ``valence`` and no ``activation``, as
+  before.
 
 ### Added
 
@@ -17,7 +34,8 @@ version 0.5.0 of May 2026, while the JavaScript version is new.
   JavaScript version of the analyzer, for web browsers and Node.js.  It works
   without Python and MeCab.  On all 10,725 texts of the comparison
   (``js/tools/compare.py``), the results are equal to the results of the Python
-  package 0.5.0 with its default settings.
+  package 0.5.1 with its default settings.
+- **npm package.** ``npm install mlask-official`` installs the JavaScript version.
 - **Demo page** at <https://ptaszynski.github.io/mlask-official/>, in English and
   Japanese.  The analysis runs in the browser of the visitor, so the typed text
   is not sent to a server.

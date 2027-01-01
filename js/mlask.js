@@ -1,12 +1,12 @@
 /*!
  * ML-Ask - affect analysis system (refers to all versions and libraries of the system).
- * JavaScript version 0.5.0: the analysis.
+ * JavaScript version 0.5.1: the analysis.
  * Copyright (c) 2007-2013, Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki
  * BSD 3-Clause License (see the file LICENSE). Every copy must keep this notice.
  * https://github.com/ptaszynski/mlask-official
  */
 
-// The analysis of the Python package mlask-official 0.5.0 (mlask_official/_analyzer.py) with its default settings.
+// The analysis of the Python package mlask-official 0.5.1 (mlask_official/_analyzer.py) with its default settings.
 //
 //   import { MLAskOfficial } from './mlask.js';
 //   const mlask = await MLAskOfficial.load();
@@ -107,9 +107,13 @@ export class MLAskOfficial {
       emotion,
     };
     if (emotion) {
-      result.valence = this.balance(emotion, 'valence', 'P', 'N', 'POSITIVE', 'NEGATIVE');
-      result.activation = this.balance(emotion, 'activation', 'A', 'P', 'ACTIVE', 'PASSIVE');
+      result.valence = this.balance(emotion, 'valence', 'P', 'N', 'POSITIVE', 'NEGATIVE', 'POS_or_NEG');
+      result.activation = this.balance(emotion, 'activation', 'A', 'P', 'ACTIVE', 'PASSIVE', 'ACT_or_PAS');
       result.representative = this.representative(emotion);
+    } else if (!result.emotive) {
+      // Without an emotive expression and an intensifier, the text is neutral. If the text is emotive, its emotion is unknown.
+      result.valence = 'NEUTRAL';
+      result.activation = 'NEUTRAL';
     }
     return { result, marks };
   }
@@ -269,11 +273,11 @@ export class MLAskOfficial {
     return found.size ? Object.fromEntries(found) : null;
   }
 
-  // The balance of the emotions: POSITIVE, mostly_POSITIVE, NEUTRAL and so on
-  balance(emotions, table, first, second, firstName, secondName) {
+  // The balance of the emotions: POSITIVE, mostly_POSITIVE, POS_or_NEG (positive or negative) and so on
+  balance(emotions, table, first, second, firstName, secondName, eitherName) {
     const kinds = Object.keys(emotions).map((name) => this.lexicon[table][this.lexicon.emotions.indexOf(name)]);
     const one = kinds.filter((kind) => kind === first).length, other = kinds.filter((kind) => kind === second).length;
-    if (one === other) return 'NEUTRAL';
+    if (one === other) return eitherName;
     return (one && other ? 'mostly_' : '') + (one > other ? firstName : secondName);
   }
 

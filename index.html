@@ -87,8 +87,8 @@
   <p>ML-Ask divides the sentence into words and compares them with a dictionary of emotive expressions. When a negation follows an expression, the program changes the emotion to its opposite. For example, <span lang="ja">嫌いではない</span> ("I do not dislike it") counts as joy and affection.</p>
   <ul>
     <li>Main emotion: the emotion with the longest expression in the sentence</li>
-    <li>Valence: whether the emotions are positive or negative</li>
-    <li>Activation: whether the emotions are lively (active) or calm (passive)</li>
+    <li>Valence: whether the emotions are positive or negative. Some emotions, such as surprise, can be both.</li>
+    <li>Activation: whether the emotions are lively (active) or calm (passive). Some emotions, such as joy, can be both.</li>
     <li>Intensifiers: exclamation marks, interjections, emoticons, and other signs of an emotive sentence</li>
   </ul>
   <p>ML-Ask looks only for expressions from its dictionary. The program does not recognize irony or expressions that are missing from the dictionary.</p>
@@ -98,8 +98,8 @@
   <p>ML-Askは、文を単語に分け、感情表現の辞書と照らし合わせます。見つかった表現のあとに否定が続くと、反対の感情に変えます。たとえば「嫌いではない」は、「喜び」と「好き」になります。</p>
   <ul>
     <li>代表感情：いちばん長い表現が見つかった感情</li>
-    <li>感情極性：文の感情がポジティブか、ネガティブか</li>
-    <li>活性度：感情が活発か（活性）、静かか（非活性）</li>
+    <li>感情極性：文の感情がポジティブか、ネガティブか。「驚き」のように、どちらにもなりうる感情もあります。</li>
+    <li>活性度：感情が活発か（活性）、静かか（非活性）。「喜び」のように、どちらにもなりうる感情もあります。</li>
     <li>感情強調語：感嘆符、感動詞、顔文字など、文が感情的であることを示す表現</li>
   </ul>
   <p>ML-Askは、辞書にあることばだけを探します。皮肉や、辞書にない表現は見つけられません。</p>
@@ -117,7 +117,7 @@
   <h2><span class="en" lang="en">Software and licenses</span><span class="ja" lang="ja">使用しているソフトウェアとライセンス</span></h2>
   <ul class="parts">
     <li>
-      <a href="https://pypi.org/project/mlask-official/0.5.0/">ML-Ask 0.5.0</a>
+      <a href="https://pypi.org/project/mlask-official/">ML-Ask 0.5.1</a>
       <span class="en" lang="en">Dictionary of emotive expressions and rules of the analysis</span><span class="ja" lang="ja">感情表現の辞書と解析の規則</span>
       <a href="https://github.com/ptaszynski/mlask-official/blob/main/LICENSE">BSD 3-Clause</a>
     </li>

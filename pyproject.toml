@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mlask-official"
-version = "0.5.0"
+version = "0.5.1"
 description = "ML-Ask Official — high-performance Japanese emotion analysis (original system, Python rewrite)"
 readme = "README.md"
 # PEP 639: SPDX string + license-files glob, with NO `License ::` classifier.

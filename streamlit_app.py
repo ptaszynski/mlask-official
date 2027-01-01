@@ -56,6 +56,7 @@ EMOTION_COLORS = {
 VALENCE_COLORS = {
     "POSITIVE":        "#27ae60",
     "mostly_POSITIVE": "#82c341",
+    "POS_or_NEG":      "#b7950b",
     "NEGATIVE":        "#e74c3c",
     "mostly_NEGATIVE": "#e67e22",
     "NEUTRAL":         "#7f8c8d",
@@ -63,6 +64,7 @@ VALENCE_COLORS = {
 ACTIVATION_COLORS = {
     "ACTIVE":         "#3498db",
     "mostly_ACTIVE":  "#5dade2",
+    "ACT_or_PAS":     "#6879c9",
     "PASSIVE":        "#9b59b6",
     "mostly_PASSIVE": "#af7ac5",
     "NEUTRAL":        "#7f8c8d",
@@ -562,6 +564,7 @@ def _render_no_emotion(result: dict) -> None:
             f"<strong>{t('non_emotive_banner_title', lang)}</strong> — {t('non_emotive_body', lang)}<br/>"
             f"<small style='color:#495057;'>{t('non_emotive_caption', lang)}</small>"
             f"</div>", unsafe_allow_html=True)
+        render_badges(result)
 
 
 def render_intensifiers(result: dict) -> None:

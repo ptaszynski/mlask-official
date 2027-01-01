@@ -30,7 +30,7 @@ export const TEXTS = {
     values: {
       POSITIVE: 'Positive', mostly_POSITIVE: 'Mostly positive', NEGATIVE: 'Negative', mostly_NEGATIVE: 'Mostly negative',
       ACTIVE: 'Active', mostly_ACTIVE: 'Mostly active', PASSIVE: 'Passive', mostly_PASSIVE: 'Mostly passive',
-      NEUTRAL: 'Neutral',
+      POS_or_NEG: 'Positive or negative', ACT_or_PAS: 'Active or passive', NEUTRAL: 'Neutral',
     },
     emotions: {
       yorokobi: 'joy', suki: 'affection', yasu: 'relief', takaburi: 'excitement', odoroki: 'surprise',
@@ -59,7 +59,7 @@ export const TEXTS = {
     values: {
       POSITIVE: 'ポジティブ', mostly_POSITIVE: '主にポジティブ', NEGATIVE: 'ネガティブ', mostly_NEGATIVE: '主にネガティブ',
       ACTIVE: '活性', mostly_ACTIVE: '主に活性', PASSIVE: '非活性', mostly_PASSIVE: '主に非活性',
-      NEUTRAL: '中立',
+      POS_or_NEG: 'ポジティブまたはネガティブ', ACT_or_PAS: '活性または非活性', NEUTRAL: '中立',
     },
     emotions: {
       yorokobi: '喜び', suki: '好き', yasu: '安らぎ', takaburi: '昂り', odoroki: '驚き',
