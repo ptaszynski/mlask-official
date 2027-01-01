@@ -3,19 +3,29 @@ message: "If you use ML-Ask Official in your research, please cite the two paper
 title: "ML-Ask Official: high-performance Japanese emotion analysis"
 type: software
 version: "0.5.0"
-date-released: "2026-05-17"
+date-released: "2027-01-01"
 authors:
   - family-names: Ptaszynski
     given-names: Michal
     email: ptaszynski@ieee.org
+    affiliation: "Kitami Institute of Technology"
+    orcid: "https://orcid.org/0000-0002-1910-9183"
   - family-names: Dybala
     given-names: Pawel
+    affiliation: "Jagiellonian University"
+    orcid: "https://orcid.org/0000-0003-2823-7838"
   - family-names: Rzepka
     given-names: Rafal
+    affiliation: "Hokkaido University"
+    orcid: "https://orcid.org/0000-0002-8274-0875"
   - family-names: Araki
     given-names: Kenji
+    affiliation: "Hokkaido University"
+    orcid: "https://orcid.org/0000-0001-9668-1610"
   - family-names: Masui
     given-names: Fumito
+    affiliation: "Kitami Institute of Technology"
+    orcid: "https://orcid.org/0000-0001-9979-8734"
 license: BSD-3-Clause
 url: "https://github.com/ptaszynski/mlask-official"
 repository-code: "https://github.com/ptaszynski/mlask-official"
@@ -45,6 +55,7 @@ preferred-citation:
   issue: 1
   start: 16
   end: 16
+  doi: "10.5334/jors.149"
 references:
   - type: article
     title: "The limits of words: expanding a word-based emotion analysis system with multiple emotion dictionaries and the automatic extraction of emotive expressions"

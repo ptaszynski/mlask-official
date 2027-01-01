@@ -5,7 +5,10 @@ Versions live in self-contained folders: `mlask-official_0.X/`.
 
 ---
 
-## [Unreleased]
+## [0.5.0, JavaScript version] — 2027-01-01
+
+This is the first release on GitHub.  The Python package is the same as in
+version 0.5.0 of May 2026, while the JavaScript version is new.
 
 ### Added
 
@@ -21,6 +24,15 @@ Versions live in self-contained folders: `mlask-official_0.X/`.
 - **Build tools and TypeScript.** The JavaScript version also works in web
   projects made with webpack, Vite, Next.js, Rollup or esbuild, and contains
   types for TypeScript.
+
+#### DOI
+- **DOI for each release.** Zenodo stores a copy of each GitHub release and
+  assigns a DOI to the copy.  The file ``.zenodo.json`` contains the description
+  for Zenodo.
+
+### Changed
+- ``CITATION.cff`` contains the ORCID iDs of the authors and the DOI of the paper
+  from 2017.
 
 ---
 

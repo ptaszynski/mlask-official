@@ -1,0 +1,4 @@
+# Generated files. They stay out of the archive of a release on GitHub and on Zenodo.
+__pycache__ export-ignore
+*.egg-info export-ignore
+/dist export-ignore

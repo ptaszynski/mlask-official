@@ -1,0 +1,28 @@
+{
+  "title": "ML-Ask Official: high-performance Japanese emotion analysis",
+  "upload_type": "software",
+  "description": "<p>ML-Ask (eMotive eLement and Expression Analysis system) finds expressions of emotion in Japanese text. The program compares the words of a text with a lexicon of about 4,700 emotive expressions in ten classes: joy, affection, relief, excitement, surprise, shame, sadness, disgust, fear and anger. A negation changes the class of an expression (Contextual Valence Shifters), so 嫌いではない (\"I do not dislike it\") counts as positive. The result also contains the valence and the activation of the text in Russell's two-dimensional model of affect, and the words and signs that intensify the emotion, such as interjections, exclamation marks and emoticons.</p><p>ML-Ask Official is the official version of ML-Ask, maintained by its original author. This record contains the program in two programming languages:</p><ul><li>Python, in the folder <code>mlask_official</code> and on <a href=\"https://pypi.org/project/mlask-official/\">PyPI</a>, with a command line program and a web application (Streamlit)</li><li>JavaScript, in the folder <code>js</code>, for web browsers and Node.js, with a <a href=\"https://ptaszynski.github.io/mlask-official/\">demo page</a></li></ul><p>We compared the two versions on 10,725 texts. With the default settings, all results were the same.</p><p>The original ML-Ask was written in Perl (<a href=\"https://doi.org/10.5281/zenodo.556476\">10.5281/zenodo.556476</a>) and described in Ptaszynski et al. (2017). The lexicon is based on Nakamura's Dictionary of Emotive Expressions. Wang et al. (2024) extended the lexicon with expressions from two other emotion dictionaries and with automatically extracted expressions.</p><p>ML-Ask is distributed under the BSD 3-Clause License. The folder <code>js/data</code> also contains the IPA dictionary (mecab-ipadic) under its own license.</p>",
+  "creators": [
+    {"name": "Ptaszynski, Michal", "affiliation": "Kitami Institute of Technology", "orcid": "0000-0002-1910-9183"},
+    {"name": "Dybala, Pawel", "affiliation": "Jagiellonian University", "orcid": "0000-0003-2823-7838"},
+    {"name": "Rzepka, Rafal", "affiliation": "Hokkaido University", "orcid": "0000-0002-8274-0875"},
+    {"name": "Araki, Kenji", "affiliation": "Hokkaido University", "orcid": "0000-0001-9668-1610"},
+    {"name": "Masui, Fumito", "affiliation": "Kitami Institute of Technology", "orcid": "0000-0001-9979-8734"}
+  ],
+  "contributors": [
+    {"name": "Ptaszynski, Michal", "affiliation": "Kitami Institute of Technology", "orcid": "0000-0002-1910-9183", "type": "ContactPerson"}
+  ],
+  "license": "bsd-3-clause",
+  "keywords": ["ML-Ask", "affect analysis", "emotion analysis", "sentiment analysis", "affective computing", "natural language processing", "Japanese"],
+  "notes": "If you use ML-Ask in your research, please cite the two papers in the references.",
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "https://github.com/ptaszynski/mlask-official", "resource_type": "software"},
+    {"relation": "isDerivedFrom", "identifier": "10.5281/zenodo.556476", "resource_type": "software"},
+    {"relation": "isDescribedBy", "identifier": "10.5334/jors.149", "resource_type": "publication-article"},
+    {"relation": "isDescribedBy", "identifier": "10.3390/app14114439", "resource_type": "publication-article"}
+  ],
+  "references": [
+    "Ptaszynski, M., Dybala, P., Rzepka, R., Araki, K., & Masui, F. (2017). ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese. Journal of Open Research Software, 5(1), 16. https://doi.org/10.5334/jors.149",
+    "Wang, L., Isomura, S., Ptaszynski, M., Dybala, P., Urabe, Y., Rzepka, R., & Masui, F. (2024). The Limits of Words: Expanding a Word-Based Emotion Analysis System with Multiple Emotion Dictionaries and the Automatic Extraction of Emotive Expressions. Applied Sciences, 14(11), 4439. https://doi.org/10.3390/app14114439"
+  ]
+}
