@@ -35,6 +35,7 @@ from mlask_official import (
     EMOTION_LABELS_EN,
     EMOTION_LABELS_JA,
     RUSSELL_COORDS,
+    __version__,
 )
 from mlask_official.i18n import t, emotion_label, LANGUAGES
 
@@ -109,7 +110,9 @@ MOBILE_CSS = """
 
 
 @st.cache_resource(show_spinner="Loading ML-Ask Official (first run only)…")
-def load_analyzer(mecab_arg: str = "", backend: str = "mecab"):
+def load_analyzer(mecab_arg: str = "", backend: str = "mecab", version: str = ""):
+    # The version is a part of the key in the cache, so a new version of the
+    # package gets a new analyzer without a restart of the app.
     from mlask_official import MLAskOfficial
     return MLAskOfficial(mecab_arg=mecab_arg, backend=backend)
 
@@ -476,13 +479,24 @@ def render_badges(result: dict) -> None:
     act_color = ACTIVATION_COLORS.get(activation, "#7f8c8d")
     valence_label = "Valence" if lang == "en" else "感情極性"
     activation_label = "Activation" if lang == "en" else "活性度"
+    # Without line breaks, because Markdown shows indented lines as program code.
     st.markdown(
-        f"""<style>.badge{{display:inline-block;padding:6px 14px;border-radius:20px;
-        color:#fff;font-weight:700;font-size:15px;margin:4px 6px;letter-spacing:.5px}}</style>
-        <span class="badge" style="background:{val_color}">{valence_label}: {valence}</span>
-        <span class="badge" style="background:{act_color}">{activation_label}: {activation}</span>""",
+        "<style>.badge{display:inline-block;padding:6px 14px;border-radius:20px;"
+        "color:#fff;font-weight:700;font-size:15px;margin:4px 6px;letter-spacing:.5px}</style>"
+        f'<span class="badge" style="background:{val_color}">{valence_label}: {valence}</span>'
+        f'<span class="badge" style="background:{act_color}">{activation_label}: {activation}</span>',
         unsafe_allow_html=True,
     )
+
+
+def code(text: str) -> str:
+    """Return the text as Markdown code, also for emoticons with a backtick,
+    such as (`・ω・´)."""
+    fence = "`"
+    while fence in text:
+        fence += "`"
+    space = " " if "`" in text else ""
+    return f"{fence}{space}{text}{space}{fence}"
 
 
 def render_emotion_details(result: dict) -> None:
@@ -498,7 +512,7 @@ def render_emotion_details(result: dict) -> None:
         st.markdown(
             f"**{t('representative_label', lang)}** `{rep_name}` — "
             f"*{lbl(rep_name)}* "
-            f"(`{'`, `'.join(rep_words)}`)"
+            f"({', '.join(code(w) for w in rep_words)})"
         )
         st.caption(t("representative_caption", lang))
 
@@ -514,17 +528,18 @@ def render_emotion_details(result: dict) -> None:
             plain_words  = [w for w in words if "≈" not in w and "*CVS" not in w and "*depCVS" not in w]
             parts = []
             if plain_words:
-                parts.append("  ".join(f"`{w}`" for w in plain_words))
+                parts.append("  ".join(code(w) for w in plain_words))
             if approx_words:
-                parts.append("  ".join(f"`{w}` {pstrip_suffix}" for w in approx_words))
+                parts.append("  ".join(f"{code(w)} {pstrip_suffix}" for w in approx_words))
             if cvs_words:
-                parts.append("  ".join(f"`{w}` {neg_suffix}" for w in cvs_words))
+                parts.append("  ".join(f"{code(w)} {neg_suffix}" for w in cvs_words))
+            found = "  \n".join(parts)
+            # Inside HTML, Markdown works only between blank lines.
             st.markdown(
-                f'<div style="border-left:4px solid {color};padding:8px 12px;'
+                f'<div style="border-left:4px solid {color};padding:8px 12px 1px;'
                 f'margin:4px 0;background:#f9f9f9;border-radius:4px;color:#212529;">'
                 f"<strong>{emo}</strong><br/>"
-                f"<small style='color:#495057;'>{lbl(emo)}</small><br/>"
-                f"{'<br/>'.join(parts)}</div>",
+                f"<small style='color:#495057;'>{lbl(emo)}</small>\n\n{found}\n\n</div>",
                 unsafe_allow_html=True,
             )
 
@@ -540,22 +555,22 @@ def _render_no_emotion(result: dict) -> None:
             emos = intensifier["emotemes"]
             label = "emoteme(s)" if lang == "en" else "感情語"
             found_parts.append(f"{len(emos)} {label}: " +
-                               " ".join(f"`{e}`" for e in dict.fromkeys(emos)))
+                               " ".join(code(e) for e in dict.fromkeys(emos)))
         if intensifier.get("interjections"):
             label = "interjection(s)" if lang == "en" else "感動詞"
             found_parts.append(f"{label}: " +
-                               " ".join(f"`{i}`" for i in intensifier["interjections"]))
+                               " ".join(code(i) for i in intensifier["interjections"]))
         if intensifier.get("emotikony") or emoticon:
             ec = intensifier.get("emotikony", emoticon)
             label = "emoticon(s)" if lang == "en" else "顔文字"
-            found_parts.append(f"{label}: " + " ".join(f"`{e}`" for e in ec))
+            found_parts.append(f"{label}: " + " ".join(code(e) for e in ec))
         detail = "  ·  ".join(found_parts) if found_parts else ""
         st.markdown(
-            f"<div style='padding:12px 16px;border-radius:8px;"
+            f"<div style='padding:12px 16px 1px;border-radius:8px;"
             f"background:#fff8e1;border-left:5px solid #FF8C00;margin-bottom:8px;color:#212529;'>"
             f"<strong>{t('emotive_banner_title', lang)}</strong> — {t('emotive_body', lang)}<br/>"
             f"<small style='color:#495057;'>{t('emotive_caption', lang)}</small>"
-            + (f"<br/><small style='color:#495057;'>{detail}</small>" if detail else "")
+            + (f"\n\n{detail}\n\n" if detail else "")
             + "</div>", unsafe_allow_html=True)
     else:
         st.markdown(
@@ -575,9 +590,9 @@ def render_intensifiers(result: dict) -> None:
         return
     parts = []
     if emoticon:
-        parts.append(f"**Emoticons:** {' '.join(f'`{e}`' for e in emoticon)}")
+        parts.append(f"**Emoticons:** {' '.join(code(e) for e in emoticon)}")
     for kind, items in intensifier.items():
-        parts.append(f"**{kind.capitalize()}:** {' '.join(f'`{i}`' for i in items)}")
+        parts.append(f"**{kind.capitalize()}:** {' '.join(code(i) for i in items)}")
     if intension:
         parts.append(f"**Intension level:** {intension}")
     st.markdown("  ·  ".join(parts))
@@ -810,10 +825,12 @@ def tab_batch(analyzer) -> None:
     ])
 
     val_counts = df["valence"].value_counts()
+    # Plotly shows a number in place of an empty label.
+    not_detected = "not detected" if lang == "en" else "検出なし"
     pie_fig = go.Figure(go.Pie(
-        labels=val_counts.index.tolist(),
+        labels=[v or not_detected for v in val_counts.index],
         values=val_counts.values.tolist(),
-        marker_colors=[VALENCE_COLORS.get(o, "#888") for o in val_counts.index],
+        marker_colors=[VALENCE_COLORS.get(v, "#d5d8dc") for v in val_counts.index],
         hole=0.45,
     ))
     pie_fig.update_layout(
@@ -907,7 +924,7 @@ def main() -> None:
     st.divider()
 
     try:
-        analyzer = load_analyzer(mecab_arg)
+        analyzer = load_analyzer(mecab_arg, version=__version__)
     except Exception as e:
         st.error(f"Failed to initialize ML-Ask: {e}")
         return

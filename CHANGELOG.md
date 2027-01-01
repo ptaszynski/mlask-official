@@ -5,6 +5,19 @@ Versions live in self-contained folders: `mlask-official_0.X/`.
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Web application.** Valence and activation appear as colored badges.  Before,
+  the page showed their HTML code.  Emoticons such as `` (`・ω・´) `` appear
+  complete.  In the batch analysis, the chart of the valence shows emotive texts
+  without a detected emotion as "not detected".  Before, the chart showed a
+  number.
+- **Web application after an update.** A new version of the package gets a new
+  analyzer without a restart of the application.
+
+---
+
 ## [0.5.1] — 2027-01-01
 
 This is the first release on GitHub.  The JavaScript version is new, and some
