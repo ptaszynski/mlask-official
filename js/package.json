@@ -3,13 +3,22 @@
   "version": "0.5.0",
   "description": "ML-Ask Official in JavaScript: emotion analysis of Japanese text in the browser and in Node.js",
   "type": "module",
-  "exports": "./mlask.js",
-  "files": ["mlask.js", "tokenizer.js", "files.js", "data"],
+  "main": "./mlask.js",
+  "types": "./mlask.d.ts",
+  "exports": {
+    ".": { "types": "./mlask.d.ts", "default": "./mlask.js" },
+    "./data/*": "./data/*",
+    "./package.json": "./package.json"
+  },
+  "browser": { "node:fs/promises": false },
+  "sideEffects": false,
+  "files": ["mlask.js", "mlask.d.ts", "tokenizer.js", "files.js", "data"],
   "engines": { "node": ">=18" },
   "author": "Michal Ptaszynski",
   "contributors": ["Pawel Dybala", "Rafal Rzepka", "Kenji Araki"],
   "license": "BSD-3-Clause",
   "homepage": "https://ptaszynski.github.io/mlask-official/",
   "repository": { "type": "git", "url": "git+https://github.com/ptaszynski/mlask-official.git", "directory": "js" },
-  "keywords": ["nlp", "japanese", "emotion", "sentiment", "affect", "ml-ask", "affective-computing"]
+  "bugs": "https://github.com/ptaszynski/mlask-official/issues",
+  "keywords": ["nlp", "japanese", "emotion", "emotion-analysis", "sentiment", "sentiment-analysis", "affect", "ml-ask", "affective-computing"]
 }

@@ -18,6 +18,9 @@ Versions live in self-contained folders: `mlask-official_0.X/`.
 - **Demo page** at <https://ptaszynski.github.io/mlask-official/>, in English and
   Japanese.  The analysis runs in the browser of the visitor, so the typed text
   is not sent to a server.
+- **Build tools and TypeScript.** The JavaScript version also works in web
+  projects made with webpack, Vite, Next.js, Rollup or esbuild, and contains
+  types for TypeScript.
 
 ---
 

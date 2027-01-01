@@ -7,17 +7,20 @@
  */
 
 // Node.js reads a file of the computer with its own function, because fetch works only with addresses of the web there.
+// Build tools for web pages must not look for this function: the comment in the import stops webpack, and the field
+// "browser" in package.json stops the other tools.
 async function open(address) {
-  if (address.protocol !== 'file:') return fetch(address);
-  const { readFile } = await import('node:fs/promises');
-  return new Response(await readFile(address));
+  if (!String(address).startsWith('file:')) return fetch(address);
+  const { readFile } = await import(/* webpackIgnore: true */ 'node:fs/promises');
+  return new Response(await readFile(new URL(address)));
 }
 
 // Returns the content of a file. report(bytes) gets the size of every part that arrives. A file packed with gzip is
 // unpacked here, because not every web server tells the browser to do it.
 export async function read(address, report) {
   const answer = await open(address);
-  if (!answer.ok) throw new Error(`${address}: ${answer.status}`);
+  // Some web servers send a page in place of a missing file.
+  if (!answer.ok || /html/.test(answer.headers.get('content-type'))) throw new Error(`The data file was not found: ${address}`);
   const parts = [], reader = answer.body.getReader();
   for (let part = await reader.read(); !part.done; part = await reader.read()) {
     parts.push(part.value);

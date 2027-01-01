@@ -81,6 +81,7 @@ available only in Python.
 | File                     | Content |
 |--------------------------|---------|
 | `mlask.js`               | the analysis |
+| `mlask.d.ts`             | the types for TypeScript |
 | `tokenizer.js`           | the division of a text into words, equal to MeCab 0.996 |
 | `files.js`               | the download and the unpacking of the data files |
 | `data/lexicon.json`      | the lexicon and the patterns of ML-Ask |
@@ -97,6 +98,7 @@ package or of the JavaScript files:
 pip install mecab-python3 ipadic pyahocorasick numpy
 python3 js/tools/make_data.py     # makes the data files from mlask_official/
 python3 js/tools/compare.py       # compares the results with the Python package
+node js/tools/test_package.js     # tests the package in Node.js and in web pages (needs Playwright)
 node js/tools/test_page.js        # tests the demo page (needs Playwright)
 ```
 

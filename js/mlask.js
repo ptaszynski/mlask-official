@@ -58,11 +58,14 @@ function index(entries) {
 }
 
 export class MLAskOfficial {
-  // Loads the two data files. data is the address of their folder, and report(bytes) gets the size of every part that
-  // arrives.
-  static async load({ data = new URL('data/', import.meta.url), report = () => {} } = {}) {
-    const [dictionary, lexicon] = await Promise.all(['ipadic.bin.gz', 'lexicon.json'].map((name) =>
-      read(new URL(name, data), report)));
+  // Loads the two data files. data is the address of another folder with these files, and report(bytes) gets the size
+  // of every part that arrives. Build tools such as webpack and Vite find the files only if the program has the whole
+  // address of each file, so the addresses in the last line are not made from parts.
+  static async load({ data, report = () => {} } = {}) {
+    const files = data
+      ? ['ipadic.bin.gz', 'lexicon.json'].map((name) => String(data).replace(/\/*$/, '/') + name)
+      : [new URL('./data/ipadic.bin.gz', import.meta.url), new URL('./data/lexicon.json', import.meta.url)];
+    const [dictionary, lexicon] = await Promise.all(files.map((file) => read(file, report)));
     return new MLAskOfficial(JSON.parse(new TextDecoder().decode(lexicon)), new Tokenizer(dictionary));
   }
 
