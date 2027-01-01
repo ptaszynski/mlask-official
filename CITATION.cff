@@ -29,6 +29,13 @@ authors:
 license: BSD-3-Clause
 url: "https://github.com/ptaszynski/mlask-official"
 repository-code: "https://github.com/ptaszynski/mlask-official"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25857583"
+    description: "DOI of all versions on Zenodo (opens the newest version)"
+  - type: doi
+    value: "10.5281/zenodo.25857584"
+    description: "DOI of version 0.5.1 on Zenodo"
 keywords:
   - japanese
   - nlp

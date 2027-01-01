@@ -5,6 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/mlask-official.svg)](https://pypi.org/project/mlask-official/)
 [![Python versions](https://img.shields.io/pypi/pyversions/mlask-official.svg)](https://pypi.org/project/mlask-official/)
 [![npm version](https://img.shields.io/npm/v/mlask-official.svg)](https://www.npmjs.com/package/mlask-official)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25857583.svg)](https://doi.org/10.5281/zenodo.25857583)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
 [![Streamlit demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mlask-official.streamlit.app/)
 [![JavaScript demo](https://img.shields.io/badge/JavaScript-demo-a4133c.svg)](https://ptaszynski.github.io/mlask-official/)
@@ -544,6 +545,10 @@ When using ML-Ask in research, please cite both of the following:
   publisher={MDPI}
 }
 ```
+
+If you also want to cite the program itself, please use the DOI
+<https://doi.org/10.5281/zenodo.25857583>, which always leads to the newest version
+on Zenodo.
 
 A machine-readable Citation File Format manifest is at
 [`CITATION.cff`](CITATION.cff).
